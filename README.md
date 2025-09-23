@@ -1,2 +1,2 @@
-# Me
-Get to know my story
+# My Site
+Personal site.
