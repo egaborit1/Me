@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eduardo Gaborit</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+
+<div id="splash">
+  <div class="s-inner">
+    <svg class="logo" viewBox="0 0 260 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="fillGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#58ffca" />
+          <stop offset="1" stop-color="#25c6ff" />
+        </linearGradient>
+
+        <mask id="logoMask">
+          <rect width="100%" height="100%" fill="black" />
+          <circle cx="130" cy="130" r="16" fill="white" />
+
+          <ellipse cx="130" cy="130" rx="90" ry="36" fill="none" stroke="white" stroke-width="12"
+            stroke-linecap="round" />
+          <g transform="rotate(60 130 130)">
+            <ellipse cx="130" cy="130" rx="90" ry="36" fill="none" stroke="white" stroke-width="12"
+              stroke-linecap="round" />
+          </g>
+          <g transform="rotate(-60 130 130)">
+            <ellipse cx="130" cy="130" rx="90" ry="36" fill="none" stroke="white" stroke-width="12"
+              stroke-linecap="round" />
+          </g>
+        </mask>
+      </defs>
+
+      <g mask="url(#logoMask)">
+        <rect class="bar-bg" x="0" y="0" width="260" height="260" />
+        <rect class="bar-fill" x="0" y="0" width="260" height="260" />
+      </g>
+
+    </svg>
+
+    <div class="brand">WELCOME</div>
+    <div class="pct" aria-live="polite">0%</div>
+  </div>
+</div>
+
+<body>
+  <aside class="sidebar">
+
+    <div class="me">
+      <img src="./src/Resources/u1.JPEG" alt="Me" />
+    </div>
+
+    <nav class="side-nav">
+      <a href="./index.html" class="nav-link">Dashboard</a>
+      <a href="https://keystrict.com/" target="_blank" class="nav-link">KeyStrict</a>
+      <a href="https://www.linkedin.com/in/egaborit" target="_blank" class="nav-link">GitHub</a>
+      <a href="#contact" class="nav-link">Contact Me</a>
+      <div class="sidebar-spacer"></div>
+    </nav>
+
+  </aside>
+
+  <header class="topbar">
+    <div class="crumbs">
+      <span class="crumb">EDUARDO</span>
+      <span class="chev">›</span>
+      <span class="crumb emph">CAREER SNAPSHOT</span>
+    </div>
+    <div class="top-actions">
+      <div class="clock">
+        <span id="clockTime">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <section class="card" id="system-status">
+      <header class="card-h">
+        <h3>LANGUAGES USED IN PROJECTS</h3>
+      </header>
+      <ul class="stats">
+        <li>
+          <span>C / C++</span>
+          <div class="bar ok"><i style="width: 98%" data-key="bat"></i></div>
+          <b class="val" data-val="mem">98%</b>
+        </li>
+        <li>
+          <span>JavaScript</span>
+          <div class="bar ok"><i style="width: 93%" data-key="mem"></i></div>
+          <b class="val" data-val="mem">93%</b>
+        </li>
+        <li>
+          <span>Python</span>
+          <div class="bar ok"><i style="width: 91%" data-key="tmp"></i></div>
+          <b class="val" data-val="tmp">91%</b>
+        </li>
+        <li>
+          <span>SQL</span>
+          <div class="bar ok"><i style="width: 90%" data-key="cpu"></i></div>
+          <b class="val" data-val="mem">90%</b>
+        </li>
+        <li>
+          <span>Swift</span>
+          <div class="bar ok"><i style="width: 60%" data-key="net"></i></div>
+          <b class="val" data-val="mem">60%</b>
+        </li>
+        <li>
+          <span>Java</span>
+          <div class="bar warn"><i style="width: 52%" data-key="cpu"></i></div>
+          <b class="val" data-val="mem">52%</b>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <header class="card-h">
+        <h3>BADGES</h3>
+      </header>
+      <div class="badge-stage" id="badgeStage"></div>
+    </section>
+
+    <section class="card span-2" id="defense-network">
+      <header class="card-h">
+        <h3>PROJECTS ON THE RADAR</h3>
+      </header>
+      <canvas id="radar" width="1200" height="300" class="radar"></canvas>
+      <div class="mini-panel">
+        <div>
+          <div class="k">Active Projects</div>
+          <div class="v">4</div>
+          <div class="k">Completed</div>
+          <div class="v">40</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-2 tall" id="ai-core">
+      <header class="card-h">
+        <h3>ED Q/A CONSOLE</h3>
+        <span class="badge">v1.0</span>
+      </header>
+
+      <div class="chat-window" id="chatWindow"></div>
+      <form class="chat-entry" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask me anything about my work" autocomplete="off" />
+        <button class="btn" type="submit">COMMAND</button>
+        <button class="btn ghost" type="button" id="sendQuick">➤</button>
+      </form>
+
+      <div class="quick-commands">
+        <button class="chip">Python Work</button>
+        <button class="chip">C++ Work</button>
+        <button class="chip">Research</button>
+        <button class="chip">Projects</button>
+      </div>
+    </section>
+
+    <section class="card" id="missions">
+      <header class="card-h">
+        <h3>CRITICAL PROJECTS</h3>
+      </header>
+      <div class="list">
+        <a href="https://tuutrag-open.github.io/tuutrag-open/" target="_blank" class="list-row danger">
+          <div class="title">NASA JPL / CALTECH</div>
+          <div class="meta">Retreival Augmented Generation for Requirements Traceability</div>
+          <div class="pillline"><span class="pill red">High</span><span class="pill hollow">LLM</span></div>
+        </a>
+        <a href="https://keystrict.com" target="_blank" class="list-row danger">
+          <div class="title">QKD</div>
+          <div class="meta">Research for QKD for Satellite Communications.</div>
+          <div class="pillline"><span class="pill red">High</span><span class="pill hollow">Quantum</span></div>
+        </a>
+        <a href="https://axisfourlabs.com" target="_blank" class="list-row danger">
+          <div class="title">Axis Four Labs</div>
+          <div class="meta">Preparation For PhD at Northwestern University application.</div>
+          <div class="pillline"><span class="pill red">High</span><span class="pill hollow">Quantum</span></div>
+        </a>
+      </div>
+
+      </ul>
+    </section>
+
+    <section class="card" id="lab">
+      <header class="card-h">
+        <h3>TECHNICAL SKILLS</h3>
+      </header>
+      <h4 class="subhead">
+        &nbsp;FIELD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+        LEVEL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        IN USE
+      </h4>
+      <ul class="units">
+        <li>
+          <div class="u-name">Cyber Warfare</div>
+          <div class="u-type">Master</div>
+          <div class="bar"><i style="width: 100%"></i></div>
+          <div class="u-state ok">Active</div>
+        </li>
+        <li>
+          <div class="u-name">Cryptography</div>
+          <div class="u-type">Master</div>
+          <div class="bar"><i style="width: 100%"></i></div>
+          <div class="u-state ok">Active</div>
+        </li>
+        <li>
+          <div class="u-name">Quantum</div>
+          <div class="u-type">Proficient</div>
+          <div class="bar"><i style="width: 87%"></i></div>
+          <div class="u-state ok">Active</div>
+        </li>
+        <li>
+          <div class="u-name">Mathematics</div>
+          <div class="u-type">Proficient</div>
+          <div class="bar"><i style="width: 95%"></i></div>
+          <div class="u-state ok">Active</div>
+        </li>
+        <li>
+          <div class="u-name">Machine Learning</div>
+          <div class="u-type">In Progress</div>
+          <div class="bar"><i style="width: 55%"></i></div>
+          <div class="u-state standby">Active</div>
+        </li>
+        <li>
+          <div class="u-name">Networking</div>
+          <div class="u-type">Master</div>
+          <div class="bar"><i style="width: 100%"></i></div>
+          <div class="u-state ok">Inactive</div>
+        </li>
+    </section>
+
+    <section class="card" id="research-feed">
+      <header class="card-h">
+        <h3>RESEARCH FEED</h3>
+      </header>
+      <div class="feed-body">
+        <ul class="feed-list" id="feedList">
+          <li class="feed-item dim">Loading updates…</li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <section class="card" id="career-hierarchy">
+      <header class="card-h">
+        <h3>CAREER TITLE HIERARCHY</h3>
+      </header>
+      <div class="hierarchy">
+        <div class="h-item current">
+          <div class="h-title">STAFF PROGRAMMER ANALYST</div>
+          <div class="h-meta">2025</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">QUANTUM CRYOGENIC ENGINEER</div>
+          <div class="h-meta">2024</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">SOFTWARE ENGINEER INTERN</div>
+          <div class="h-meta">2024</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">MSP NETOWRK SECURITY ENGINEER</div>
+          <div class="h-meta">2023</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">APPLE MASTER</div>
+          <div class="h-meta">2022 - 2023</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">TECHNICAL EXPERT</div>
+          <div class="h-meta">2021 - 2022</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">NETWORK ENGINEER INTERN</div>
+          <div class="h-meta">2022</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">ADVANCED REPAIR AGENT</div>
+          <div class="h-meta">2019 - 2021</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">IT SUPPORT</div>
+          <div class="h-meta">2019 - 2021</div>
+        </div>
+        <div class="h-item">
+          <div class="h-title">IT HELPDESK</div>
+          <div class="h-meta">2015 - 2019</div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+  <script> src = "./src/skills.js"</script>
+  <script src="./src/app.js"></script>
+</body>
+
+</html>
